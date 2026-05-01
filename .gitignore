@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+.uv/
+
+# OCI credentials — never commit
+*.pem
+oci_api_key*
+.oci/
+
+# Scratch / dev scripts at repo root
+check_prereqs.py
+check_adb_prereqs.py
+check_network.py
+fix_dbm_enablement.py
+poll_dbm_status.py
+recreate_dbmdemo.py
+generate_workload.py
+generate_bad_sql_workload.py
+create_named_credential.py
+provision_adb_with_dbm.py
+
+# OS
+.DS_Store
+Thumbs.db
