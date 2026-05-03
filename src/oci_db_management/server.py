@@ -342,9 +342,10 @@ async def list_tools() -> list[types.Tool]:
         types.Tool(
             name="create_sql_job",
             description=(
-                "Create a SQL job via DB Management to run DML or DDL on a managed database. "
-                "No direct DB connectivity needed — DBM handles authentication. "
-                "Use schedule_type=IMMEDIATE to run once now."
+                "Create a SQL job via DB Management to run SQL or PL/SQL on a managed database. "
+                "No direct DB connectivity needed — DBM handles authentication via named credential. "
+                "Use sql_type=PLSQL for anonymous PL/SQL blocks (BEGIN...END), DML for INSERT/UPDATE/DELETE, "
+                "QUERY for SELECT. Use schedule_type=IMMEDIATE to run once now."
             ),
             inputSchema={
                 "type": "object",
@@ -355,7 +356,8 @@ async def list_tools() -> list[types.Tool]:
                     "named_credential_id": {"type": "string",
                                             "description": "OCID of DBM named credential (USER_PRINCIPAL scope)"},
                     "sql_text": {"type": "string"},
-                    "sql_type": {"type": "string", "default": "DML", "enum": ["DML", "QUERY"]},
+                    "sql_type": {"type": "string", "default": "PLSQL",
+                                 "enum": ["PLSQL", "DML", "QUERY", "DDL"]},
                     "schedule_type": {"type": "string", "default": "IMMEDIATE",
                                       "enum": ["IMMEDIATE", "LATER"]},
                     "description": {"type": "string"},
@@ -560,7 +562,7 @@ async def call_tool(name: str, arguments: dict) -> list[types.TextContent]:
                 managed_database_id=arguments["managed_database_id"],
                 named_credential_id=arguments["named_credential_id"],
                 sql_text=arguments["sql_text"],
-                sql_type=arguments.get("sql_type", "DML"),
+                sql_type=arguments.get("sql_type", "PLSQL"),
                 schedule_type=arguments.get("schedule_type", "IMMEDIATE"),
                 description=arguments.get("description"),
             )

@@ -10,14 +10,14 @@ def create_sql_job(
     managed_database_id: str,
     sql_text: str,
     named_credential_id: str,
-    sql_type: str = "DML",
+    sql_type: str = "PLSQL",
     schedule_type: str = "IMMEDIATE",
     description: Optional[str] = None,
 ) -> dict:
     """Create a SQL job targeting a managed database.
 
     Args:
-        sql_type: DML (INSERT/UPDATE/DELETE/DDL) or QUERY
+        sql_type: PLSQL (anonymous BEGIN/END blocks), DML (INSERT/UPDATE/DELETE), QUERY (SELECT), DDL
         schedule_type: IMMEDIATE (run now) or LATER (requires Object Storage result_location)
         named_credential_id: required for ADB SHARED; must be USER_PRINCIPAL scope
     """
