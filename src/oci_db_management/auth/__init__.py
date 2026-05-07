@@ -6,6 +6,7 @@ from .config import (
     get_perfhub_client,
     get_mysql_client,
     get_identity_client,
+    get_object_storage_client,
 )
 
 __all__ = [
@@ -16,4 +17,5 @@ __all__ = [
     "get_perfhub_client",
     "get_mysql_client",
     "get_identity_client",
+    "get_object_storage_client",
 ]

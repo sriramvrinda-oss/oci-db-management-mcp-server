@@ -46,3 +46,7 @@ def get_mysql_client(config: dict) -> oci.database_management.ManagedMySqlDataba
 
 def get_identity_client(config: dict) -> oci.identity.IdentityClient:
     return oci.identity.IdentityClient(config)
+
+
+def get_object_storage_client(config: dict) -> oci.object_storage.ObjectStorageClient:
+    return oci.object_storage.ObjectStorageClient(config)
